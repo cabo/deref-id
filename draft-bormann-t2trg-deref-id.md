@@ -5,7 +5,7 @@ title: >
   The "dereferenceable identifier" pattern
 abbrev: dereferenceable identifiers
 docname: draft-bormann-t2trg-deref-id-latest
-date: 2026-02-24
+# date: 2026-08-29
 
 keyword: Internet-Draft
 cat: info
@@ -45,6 +45,21 @@ informative:
       - name: Richard Cyganiak
     target: https://www.w3.org/TR/cooluris/
     date: 2008-12-03
+  XML-NAMES: W3C.REC-xml-names-20091208
+  RDDL:
+    target: https://rddl.org
+    title: Resource Directory Description Language (RDDL)
+    date: February 18, 2002
+  RDDL-REPORT:
+    target: https://xml.coverpages.org/rddl.html
+    title: Resource Directory Description Language (RDDL)
+    rc: Technology Report
+    date: November 30, 2009
+  XML-NAMES-FINDINGS:
+    target: https://www.w3.org/2001/tag/doc/nsDocuments-2008-06-25/
+    title: Associating Resources with Namespaces — TAG Finding
+    date: 25 June 2008
+
 
 ...
 
@@ -151,6 +166,8 @@ further dereferenceable identifiers.
 Concept identifiers
 -------------------
 
+### Problem Details
+
 The _Problem Details for HTTP APIs_ format {{PROBLEM}} uses a dereferenceable
 identifier for its "type" field.
 The value is a URI that "identifies the specific "problem type" (e.g.,
@@ -194,10 +211,53 @@ generates from registration information are an example for the
 increased complexity dereferenceable identifiers may place on the
 owners of the URI space employed.
 
+### XML Namespaces
+
+XML uses URIs (actually also allowing relative URI references, but
+that is deprecated) to identify XML namespaces
+({{XML-NAMES}}{: section="2" relative="#iri-use"}).
+{{XML-NAMES}}{: section="3" relative="#ns-decl"} says:
+
+{:quote}
+> The namespace name, to serve its intended purpose, SHOULD have the
+characteristics of uniqueness and persistence. It is not a goal that
+it be directly usable for retrieval of a schema (if any exists).
+
+A "finding" of W3C TAG supplies a more nuanced view {{XML-NAMES-FINDINGS}}:
+
+{:quote}
+> A user encountering a namespace might want to find any or all of [...] related resources. In the absence of any other information, a logical place to look for these resources, or information about them, is at the location of the namespace URI itself.
+
+It also mentions RDDL 1.0 {{RDDL}} {{RDDL-REPORT}} as a potential format for such information:
+
+{:quote}
+> [...] how can we best provide both human and machine readable
+information at the namespace URI such that we can achieve the good
+practice identified by web architecture? One early attempt was [...]
+RDDL 1.0 [...,] an XLink-based vocabulary for connecting a namespace
+document to related resources and identifying their nature and purpose.
+
+The reader is referred to the referenced documents, which provide
+significant detail about the status of XML namespaces as
+dereferenceable identifiers.
+
+{: #namespace-conflict}
+One interesting detail is created by the dual role of an XML namespace
+URI as both identifier and locator:
+Most early XML namespaces are defined as `http` URIs, which was
+customary at the time and still serves the identifier role fine.
+These identifiers cannot easily be changed, since a new identifier would
+simply give rise to an unrelated namespace.
+With the increased attention now paid to security considerations, the
+locator function can however no longer be fulfilled by an `http` URI.
+A switch to an `https` URI would be overdue for the locator role, but would
+collide with the immutability of the identifier role.
+
 MORE EXAMPLES
 -------------
 
-There are a lot more examples in published RFCs; add them to this document.
+There are a lot more examples in published RFCs and other
+specifications; add them to this document where useful.
 
 Pitfalls
 ========
@@ -264,6 +324,8 @@ Other pitfalls
 
 Denial of service attacks are discussed in {{seccons}}.
 Privacy implications, in particular around single-use identifiers, are discussed in {{privcons}}.
+A conflict created by the dual role of dereferenceable identifiers as
+identifiers and locators is mentioned in {{namespace-conflict}}.
 
 Usage patterns between dereferencing and precise matching
 =========================================================
