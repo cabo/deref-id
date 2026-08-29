@@ -31,7 +31,7 @@ author:
 
 informative:
   TAG: RFC4151
-  JSO: I-D.bhutton-json-schema-01
+  JSO: I-D.ietf-jsonschema-json-schema # was I-D.bhutton-json-schema-01
   PROBLEM: RFC9457
   HTML5:
     title: "HTML — Living Standard"
@@ -136,7 +136,7 @@ identifier to the language version in use, here
 The model that can be retrieved from this URI in turn contains
 further dereferenceable identifiers that point to further details.
 
-{{Section 8.1.1 of JSO}} has this:
+{{Section 4.1.1 of JSO}} has this:
 
 {:quote}
 >
